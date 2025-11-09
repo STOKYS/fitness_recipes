@@ -1,0 +1,119 @@
+\documentclass[8pt, a4paper]{article}
+
+% Coding libs
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Geometry libs
+\usepackage[margin=2.5cm]{geometry}
+
+% Bibliography
+\usepackage[backend=bibtex,style=ieee,sorting=ynt]{biblatex}
+\addbibresource{bibliography.bib}
+
+% Color libs
+\usepackage{xcolor}
+% Icon libs
+\usepackage{fontawesome5}
+
+% Graphics libs
+\usepackage{graphicx}
+\usepackage{tikz}
+
+% Links
+\usepackage{hyperref}
+\hypersetup{colorlinks=false,}
+
+\title{Recipe Maker Documentation}
+\author{David Stoček}
+\date{\today}
+
+
+\begin{document}
+	
+	%\thispagestyle{empty}	
+	
+	\maketitle
+	
+	\newpage
+
+	\tableofcontents
+	
+	\newpage
+	
+	\section{Introduction}
+
+	This is the official documentation of the Recipe Maker. I'm making this for my own use and for the purpose of learning new technologies surrounding the development. I wish to document (or at least try to) every step and every decision I made during the development of this project. \\
+	
+	Starting off with the most important question "What is this app supposed to do?". Well. I needed an app that would make it easy for me to make recipes! Simple. Because of my hobbies in casual bodybuilding I need to calculate my macronutrient content of (ideally) every meal I make to help my achieve my goal of becoming better at the sport. \\
+	
+	\subsection{Goals}
+	
+	I want to create an app that will allow its users to create their own recipes. Recipes should be divided into smaller subsections. There should be a library of all common food ingredients, with the option of creating your own. Each ingredient should have their macronutrient and caloric values. \\
+	
+	It should also have some sort of login / authentication capability so that multiple users make their private recipes (they can choose to publish their recipes later). Custom ingredients should remain private, they will be bound to the recipe for other people. I would also like to see some sort of rating capability, sorting by allergens, difficulty of the recipe, time requirement, option to export to pdf or maybe even .json for the more tech savvy. Measure their change in weight over time and some basic formulas for calculating how many calories should you eat. \\
+	
+	On the more technical side of things I would need to create a mockup for the user interface, make an entity relation diagram and write this documentation, which is being done in \LaTeX. \\
+
+	\newpage
+
+	\section{Preparations}
+	
+	First of all I wish to go over all of the technologies I will be closely working with. I will describe their purpose and why I chose them. I will explain some basic terminology in the area of nutrition (be careful, I'm not a student of medicine or anything even remotely related to nutrition or sport, information provided will be purely my experience and sources from the web, for which I shall provide reference links.) \\
+	
+	\subsection{Bodybuilding}
+	
+	Bodybuilding became a very popular sport or activity in the last few years. I believe it started at the beginning of the 20th century, but remained relatively niche up until the creation of internet videos, when it became easy for bodybuilders to educate people about the sport, how to do it, how to get better at it and grow their audiences. \\
+	
+	But as all things in life, it also had a negative side effect for the general public. It pushed unrealistic body standards to young impressionable (primarily male) audiences. Showing them how the \textit{NEED} to look to be even worthy of living. And even worse most bodybuilders that got famous were on performance enhancing drugs and probably had the top 1\% genetics. People will not watch \textit{mediocrity}. And most would never ever look like them, no matter how hard they tried, leaving them dissatisfied with their progress and discouraging them to continue. But in worse cases it may lead them to mental health illnesses like body dysmorphia. You can think of it the same you think of anorexia in women. They feel like they don't look \textit{"big"} enough, they aren't \textit{"shredded"} enough. \\
+	
+	Now I've been casually doing bodybuilding for nearly 4, maybe 5 if we count the secretive push ups we all did in our rooms, years. The progress is slow, it will take many workout sessions to even see the results, but the important thing is to just keep going, you will get there. Don't compare yourself with others (sure, compare yourself with your other gym friends, but purely for the competitive spirit), they are them and you are you. They have their strengths and you have yours. Compare yourself only to how you've been before, and sure enough, one day you will look in the mirror and be amazed of how far have you come. \\
+	
+	\subsection{Nutrition}
+	
+	Having the best workout plan isn't the only thing you need if you want to \textit{"look good"}. Eating the right things is, I would say, about 1/3rd of the work needed (last third being consistency). But my app will only focus on the nutrition side of things. Maybe expand on it in the future? \\
+	
+	So, the only the macronutrients that will be of any concern to use will be Protein, Carbohydrates and Fats. We will introduce them one by one. \\
+	
+	\subsubsection{Protein}
+	
+	stuff about protein \cite{protein}
+	
+	
+	\subsubsection{Carbohydrates}
+	
+	stuff about carbs \cite{carbs}
+	
+	\subsubsection{Fats}
+	
+	stuff about fats \cite{fats}
+	
+	\subsection{Technologies}
+	
+	\subsubsection {Mockup}
+	
+	I've never really done mockups for my apps, but I see they are a great way to create a beautiful design quickly without having to write any code for it. For this task I have chosen to go with the app \href{https://icons8.com/lunacy}{Lunacy} made by Icons8. Which is a graphic design tool for UI/UX. It is similar to the more popular program Figma, which I didn't want to use because I wanted it to be fully offline. But for anyone else it doesn't really matter in what program you make your mockups, just use whatever you prefer. \\ 
+	
+	\subsubsection{Database}
+	
+	For my database I was thinking my project would need a relation database, I chosed to do it with MySQL since I have worked with it before and can orient myself in it quite well. I will also be using a database design and management tool so I don't have to write all the command to create tables and entries and such manually. For this I chose DBeaver with is also a free software available on all platforms. \\
+	
+	\subsubsection{Web app}
+	
+	Coding will be mostly done in Microsofts VSCode, which is a great free text editor (I don't think it can be categorized as an IDE, without extensions anyways). I will make my app for web view, mainly because of experience and the ease. It will not be a compute heavy app so web is fine and most importantly accessible everywhere on any device. Next.js will be the framework I use, used with TypeScript so I can have more type checking control and Sass for more comfortable style developement. \\
+	
+	Back-end side of things is powered by Node.js, which I will need to somehow connect to the database and communicate with it, be able to request data and send data. Luckily there is already a npm package \textit{mysql} that allows me just that. \\
+	
+	\newpage
+	
+	\section {Pre-development}
+
+	
+	
+	\newpage
+	
+	\printbibliography
+
+	
+		
+\end{document}

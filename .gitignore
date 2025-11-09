@@ -1,0 +1,19 @@
+#DB
+
+
+#DOCS
+
+docs/*
+!docs/documentation.tex
+!docs/bibliography.bib
+!docs/build.sh
+# If someone doesn't want to / can't compile themselves
+!docs/documentation.pdf 
+
+
+#SRC
+src/node_modules/
+src/.next/
+
+
+#MOCKUP
